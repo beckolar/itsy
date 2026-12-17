@@ -4,17 +4,13 @@ Seal a prediction in your vault, choose when it opens, and nobody (not even you)
 
 Built with [Expo](https://expo.dev) (React Native) for iPhone and Android, with a [Supabase](https://supabase.com) backend that enforces the seal on the server.
 
-## Try it on your phone
+## Try it
 
-1. Install **Expo Go** from the App Store or Google Play.
-2. On a computer with [Node.js](https://nodejs.org) 22 or newer:
-   ```bash
-   npm install
-   npx expo start
-   ```
-3. Scan the QR code with your phone's camera (iPhone) or the Expo Go app (Android).
+- **In a browser:** `npm install`, then `npx expo start --web`.
+- **Android:** build a free test app with Expo (`npx eas-cli@latest build --profile preview --platform android`) and install it on the phone.
+- **iPhone:** needs the Apple Developer Program for TestFlight. The App Store's Expo Go app is several Expo versions behind, so it can't open ITSY ([Expo's note](https://expo.dev/changelog/expo-go-and-app-store-may-2026)).
 
-Until Supabase is connected, the app keeps calls on the phone only ("Saved on this phone"). Use **In 1 minute (test)** to run the whole loop quickly.
+Until Supabase is connected, the app keeps calls on the device only ("Saved on this phone"). Use **In 1 minute (test)** to run the whole loop quickly.
 
 ## Connect the online vault (Supabase)
 
