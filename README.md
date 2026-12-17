@@ -10,14 +10,14 @@ Built with [Expo](https://expo.dev) (React Native) for iPhone and Android, with 
 - **Android:** build a free test app with Expo (`npx eas-cli@latest build --profile preview --platform android`) and install it on the phone.
 - **iPhone:** needs the Apple Developer Program for TestFlight. The App Store's Expo Go app is several Expo versions behind, so it can't open ITSY ([Expo's note](https://expo.dev/changelog/expo-go-and-app-store-may-2026)).
 
-Until Supabase is connected, the app keeps calls on the device only ("Saved on this phone"). Use **In 1 minute (test)** to run the whole loop quickly.
+The app uses the Supabase project in `.env`. Empty those values to keep calls on the device only ("Saved on this phone"). Use **In 1 minute (test)** to run the whole loop quickly.
 
 ## Connect the online vault (Supabase)
 
 1. Create a free project at [supabase.com](https://supabase.com).
 2. Run the SQL in `supabase/migrations/` (SQL editor, or `npx supabase db push`).
 3. In Authentication > Sign In / Providers, keep Email on. In the "Magic Link" email template, include `{{ .Token }}` so people get a 6-digit code.
-4. Copy `.env.example` to `.env.local` and fill in the project URL and publishable key.
+4. Put the project URL and publishable key in `.env` (already done for ITSY's project).
 5. Restart `npx expo start`. The app now asks people to sign in, and every call is sealed by the server.
 
 ## What enforces what
